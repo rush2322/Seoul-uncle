@@ -434,6 +434,12 @@ body{padding-bottom:78px}
   body{padding-bottom:0}
 }
 
+/* ---------- thanks page ---------- */
+.thanks-wrap{padding-block:clamp(48px, 10vw, 110px); min-height:60vh}
+.thanks-inner{max-width:38rem}
+.thanks-h{font-size:clamp(2.2rem, 9vw, 3.6rem); margin:0 0 16px}
+.thanks-inner .lede{margin-bottom:26px}
+
 /* tiny screens */
 @media (max-width:400px){
   h1{font-size:clamp(2.4rem, 13.4vw, 3rem)}

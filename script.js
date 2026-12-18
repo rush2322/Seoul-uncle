@@ -92,7 +92,7 @@
 
     setLoading(true);
 
-    fetch(form.action, {
+    fetch(form.action.replace("formsubmit.co/", "formsubmit.co/ajax/"), {
       method: "POST",
       headers: { "Content-Type": "application/json", Accept: "application/json" },
       body: JSON.stringify(payload)

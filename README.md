@@ -22,9 +22,22 @@ The form posts to [FormSubmit](https://formsubmit.co) and the submission is emai
 inbox, so the site works without a server. The endpoint is the FormSubmit hash in
 `index.html` (`form action=...`), which keeps the email address out of the page source.
 
-If the address ever changes, point the action at `https://formsubmit.co/ajax/<address>`, submit
-the form once on the live site, click the confirmation link FormSubmit emails, then paste the
-random endpoint it returns back into `index.html`.
+- With JavaScript the request is sent in the background and the visitor sees the inline
+  confirmation; the button reports that it is sending for up to 45 seconds.
+- Without JavaScript (or if the background request fails) the same form posts to the endpoint
+  normally and FormSubmit redirects to `thanks.html` via `_next`.
+
+If the destination address ever changes, point the action at `https://formsubmit.co/ajax/<address>`,
+submit the form once on the live site, click the confirmation link FormSubmit emails, then paste
+the random endpoint it returns back into `index.html` (delete `_next`/AJAX accordingly).
+
+Static assets are referenced with `?v=YYYYMMDD` so a change is not served from GitHub Pages'
+10-minute cache; bump the version when `styles.css` or `script.js` changes.
+
+## Publishing
+
+Pages serves `main` at https://rush2322.github.io/Seoul-uncle/ (repository settings → Pages →
+Deploy from a branch → `main` / root). `bash deploy.sh` pushes and waits for the build.
 
 ## Editing
 

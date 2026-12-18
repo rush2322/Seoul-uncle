@@ -9,7 +9,7 @@ Live: https://rush2322.github.io/seoul-uncle/
 
 | File | Purpose |
 | --- | --- |
-| `index.html` | The whole page: hero, services & pricing, how it works, local days, request form, FAQ |
+| `index.html` | The whole page: hero (free local day), free guest card, Korean booking/shopping card (price at the card foot), how it works, local days, request form, FAQ |
 | `styles.css` | Mobile-first styles (cream paper / ink / persimmon palette) |
 | `script.js` | Service pre-selection, mobile CTA bar, AJAX form submit with validation |
 | `assets/` | Illustrations (webp + jpg fallback), OG cover, favicon |
@@ -41,6 +41,7 @@ Deploy from a branch → `main` / root). `bash deploy.sh` pushes and waits for t
 
 ## Editing
 
-- Copy lives in `index.html`; prices are in the "Services & pricing" cards and the FAQ.
+- Copy lives in `index.html`; the booking price sits at the foot of the second card (`.price-small`) and in the FAQ.
+- Every inline `<svg>` carries explicit `width`/`height` attributes and `<head>` has a small critical `<style>` so a slow `styles.css` on mobile data never blows icons up into full-screen shapes.
 - Colours and type scale are CSS custom properties at the top of `styles.css`.
 - Instagram links: `https://www.instagram.com/_seoul.uncle/`.

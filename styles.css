@@ -189,17 +189,17 @@ h1 em{
 .sticker span{font-family:var(--font-body); font-weight:600; font-size:.62rem; letter-spacing:.02em; opacity:.85}
 
 @media (min-width:820px){
-  .hero-grid{grid-template-columns:1.06fr .94fr; align-items:center; gap:clamp(30px, 4vw, 54px); padding-block:clamp(46px, 6vw, 88px)}
+  .hero-grid{grid-template-columns:1.06fr .94fr; align-items:center; gap:clamp(30px, 4vw, 54px); padding-block:clamp(24px, 3.5vh, 44px) clamp(24px, 3.5vh, 44px)}
   .hero-copy{max-width:none}
-  h1{font-size:clamp(3rem, 5.4vw, 4.9rem); margin-bottom:16px}
-  .lede{font-size:clamp(1.05rem, 1.35vw, 1.22rem)}
-  .hero-actions{margin:24px 0 20px; gap:12px}
+  h1{font-size:clamp(38px, 4.4vw, 56px); line-height:1.03; margin-bottom:12px}
+  .lede{font-size:clamp(1.02rem, 1.3vw, 1.16rem)}
+  .hero-actions{margin:18px 0 14px; gap:12px}
   .chips{gap:8px}
   .chips li{font-size:.8rem; padding:6px 12px}
   .hero-art{margin-left:auto; max-width:26rem}
-  .art-frame img{aspect-ratio:3/4; object-position:center 55%}
-  .sticker{right:-6px; bottom:-18px; padding:10px 14px; border-radius:14px; font-size:.95rem}
-  .sticker span{font-size:.72rem}
+  .art-frame img{aspect-ratio:4/4.3; max-height:min(460px, calc(100vh - 150px)); object-position:center 90%}
+  .sticker{right:-6px; bottom:-14px; padding:9px 13px; border-radius:14px; font-size:.92rem}
+  .sticker span{font-size:.7rem}
 }
 
 /* ---------- pain ---------- */

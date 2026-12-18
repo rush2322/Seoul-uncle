@@ -9,7 +9,9 @@
 
   var form = document.getElementById("request-form");
   var serviceSelect = document.getElementById("service");
+  var messageBox = document.getElementById("form-msg");
   var submitBtn = document.getElementById("submit-btn");
+  var donePanel = document.getElementById("form-done");
 
   /* ---------- "Request a booking" / "Apply as a guest" preselect the type ---------- */
   var SERVICE_MAP = {
@@ -41,28 +43,71 @@
     }, { threshold: 0.18 }).observe(requestSection);
   }
 
-  /* ---------- sending state ----------
-     The form is a plain POST to the form endpoint, so it works even without
-     JavaScript and inside in-app browsers. This only shows that it is sending
-     while the browser navigates away to the thank-you page. */
+  /* ---------- submit ----------
+     With JavaScript the form is sent in the background so the visitor stays on
+     the page and sees the confirmation. Without JavaScript the plain POST goes
+     to the same endpoint and lands on thanks.html (_next). */
   if (!form) return;
 
-  form.addEventListener("submit", function () {
-    // let a reply in the inbox go straight back to the sender
-    var emailField = document.getElementById("email");
-    var replyTo = document.getElementById("replyto");
-    if (emailField && replyTo) replyTo.value = emailField.value;
+  function setMessage(text) {
+    if (messageBox) messageBox.textContent = text || "";
+  }
 
+  function setLoading(on) {
     if (!submitBtn) return;
+    submitBtn.classList.toggle("is-loading", on);
+    submitBtn.disabled = on;
     var label = submitBtn.querySelector(".btn-label");
-    if (label) label.textContent = "Sending…";
-    submitBtn.classList.add("is-loading");
-    submitBtn.disabled = true;
-    setTimeout(function () {
-      // if the browser blocks the navigation, give the button back
-      submitBtn.disabled = false;
-      submitBtn.classList.remove("is-loading");
-      if (label) label.textContent = "Send request";
-    }, 15000);
+    if (label) label.textContent = on ? "Sending…" : "Send request";
+  }
+
+  function showDone() {
+    setLoading(false);
+    if (donePanel) {
+      form.hidden = true;
+      donePanel.hidden = false;
+      donePanel.scrollIntoView({ block: "center", behavior: "smooth" });
+    }
+    if (bar) bar.style.transform = "translateY(110%)";
+  }
+
+  form.addEventListener("submit", function (event) {
+    if (!window.fetch || !window.FormData) return; // let the browser post it natively
+    event.preventDefault();
+    setMessage("");
+
+    var payload = {};
+    new FormData(form).forEach(function (value, key) {
+      if (key === "_honey") return;
+      payload[key] = value;
+    });
+    // let a reply in the inbox go straight back to the sender
+    if (payload.email) payload._replyto = payload.email;
+
+    setLoading(true);
+
+    var controller = typeof AbortController !== "undefined" ? new AbortController() : null;
+    var timer = controller ? setTimeout(function () { controller.abort(); }, 45000) : null;
+
+    fetch(form.action.replace("formsubmit.co/", "formsubmit.co/ajax/"), {
+      method: "POST",
+      headers: { "Content-Type": "application/json", Accept: "application/json" },
+      body: JSON.stringify(payload),
+      signal: controller ? controller.signal : undefined
+    })
+      .then(function (response) { return response.json().catch(function () { return {}; }); })
+      .then(function (data) {
+        if (timer) clearTimeout(timer);
+        if (data && (data.success === true || data.success === "true")) {
+          showDone();
+        } else {
+          throw new Error((data && data.message) || "not_ok");
+        }
+      })
+      .catch(function () {
+        if (timer) clearTimeout(timer);
+        setLoading(false);
+        setMessage("That didn't go through. Please try once more — or DM @_seoul.uncle on Instagram and I'll pick it up there.");
+      });
   });
 })();

@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://rush2322.github.io/seoul-uncle/sitemap.xml
+Sitemap: https://rush2322.github.io/Seoul-uncle/sitemap.xml

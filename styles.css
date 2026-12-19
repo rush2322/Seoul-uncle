@@ -360,6 +360,28 @@ input:invalid:not(:placeholder-shown), textarea:invalid:not(:placeholder-shown){
 .chev{position:absolute; right:14px; top:50%; transform:translateY(-50%); width:18px; height:18px; color:var(--ink-soft); pointer-events:none}
 .hp{position:absolute; left:-9999px; width:1px; height:1px; overflow:hidden}
 
+/* filming consent — shown only for the free local guest */
+.consent-field{
+  background:var(--paper);
+  border:2px solid rgba(26,23,18,.30);
+  border-radius:var(--radius-sm);
+  padding:13px 14px;
+  transition:border-color .12s ease, box-shadow .12s ease;
+}
+.consent-field[hidden]{display:none}
+.consent-field .consent-label{
+  display:flex; align-items:flex-start; gap:11px;
+  margin:0; font-size:.92rem; font-weight:600; line-height:1.45;
+  letter-spacing:0; color:var(--ink); cursor:pointer;
+}
+.consent-field input[type=checkbox]{
+  flex:0 0 auto; width:22px; height:22px; margin:1px 0 0;
+  accent-color:var(--persimmon); cursor:pointer;
+}
+.consent-field input[type=checkbox]:focus{
+  outline:none; border-color:transparent; box-shadow:0 0 0 3px rgba(217,84,43,.35);
+}
+
 .form-note{font-size:.78rem; color:var(--muted); margin:12px 0 0; line-height:1.45; text-align:center}
 .form-msg{margin:12px 0 0; font-size:.9rem; font-weight:600; text-align:center; color:var(--persimmon-dark)}
 .form-msg:empty{display:none}

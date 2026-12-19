@@ -29,8 +29,26 @@
           break;
         }
       }
+      syncConsent();
     });
   });
+
+  /* ---------- filming consent: required only for the free local guest ---------- */
+  var consentField = document.getElementById("filming-consent-field");
+  var consentBox = document.getElementById("filming-consent");
+  var LOCAL_SERVICE = "Local experience guest";
+
+  function syncConsent() {
+    if (!serviceSelect || !consentField || !consentBox) return;
+    var isLocal = serviceSelect.value === LOCAL_SERVICE;
+    consentField.hidden = !isLocal;
+    consentBox.disabled = !isLocal;
+    consentBox.required = isLocal;
+    if (!isLocal) consentBox.checked = false;
+  }
+
+  if (serviceSelect) serviceSelect.addEventListener("change", syncConsent);
+  syncConsent();
 
   /* ---------- keep the mobile bar out of the way once the form is on screen ---------- */
   var bar = document.querySelector(".mobile-bar");
@@ -72,6 +90,12 @@
   }
 
   form.addEventListener("submit", function (event) {
+    // the consent checkbox is only required for the free local guest (service change syncs it)
+    if (serviceSelect && serviceSelect.value === "Local experience guest" && consentBox && !consentBox.checked) {
+      event.preventDefault();
+      consentBox.focus();
+      return;
+    }
     if (!window.fetch || !window.FormData) return; // let the browser post it natively
     event.preventDefault();
     setMessage("");
